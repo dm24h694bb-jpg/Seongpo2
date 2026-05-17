@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>성포고등학교 고교학점제 선택과목 추천</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<style>
+  :root{--ink:#1c2434;--ink-soft:#3a4256;--paper:#f4efe6;--paper-2:#fbf8f2;
+    --line:#ddd3c2;--accent:#9a6b3f;--accent-2:#2f5d50;--bad:#a4453a;--r:14px;
+    --shadow:0 1px 0 #fff,0 18px 40px -24px rgba(28,36,52,.45);}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--paper);color:var(--ink);font-family:'Pretendard',system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  body{padding:32px 18px 90px;background-image:radial-gradient(circle at 12% 8%,#fff7ea 0,transparent 38%),radial-gradient(circle at 90% 0,#eef2ec 0,transparent 40%)}
+  .wrap{max-width:880px;margin:0 auto}
+  .display{font-family:'Gowun Batang',serif}
+  header{text-align:center;margin-bottom:26px}
+  .crest{display:inline-flex;align-items:center;gap:9px;font-size:13px;letter-spacing:.22em;color:var(--accent);font-weight:700;text-transform:uppercase;margin-bottom:10px}
+  .crest::before,.crest::after{content:"";width:34px;height:1px;background:var(--accent);opacity:.5}
+  h1{font-size:30px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+  .sub{margin-top:8px;color:var(--ink-soft);font-size:15px}
+  .panel{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:26px 24px;margin-top:20px}
+  .step-tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;color:#fff;background:var(--ink);padding:5px 11px;border-radius:999px;margin-bottom:14px}
+  h2{font-size:20px;font-weight:700;margin-bottom:4px}
+  .hint{color:var(--ink-soft);font-size:13.5px;margin-bottom:18px}
+  label{display:block;font-weight:600;font-size:14px;margin:14px 0 7px}
+  .req::after{content:" *";color:var(--bad)}
+  .grid{display:grid;gap:14px}.g2{grid-template-columns:1fr 1fr}
+  @media(max-width:620px){.g2{grid-template-columns:1fr}}
+  select,input[type=text]{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;color:var(--ink)}
+  select:focus,input:focus{outline:2px solid var(--accent);outline-offset:1px}
+  .seg{display:flex;gap:10px;flex-wrap:wrap}
+  .seg button{flex:1;min-width:120px;padding:14px;border:1px solid var(--line);background:#fff;border-radius:12px;font:inherit;font-weight:600;cursor:pointer;transition:.15s;color:var(--ink-soft)}
+  .seg button:hover{border-color:var(--accent)}
+  .seg button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .gradebox{border:1px dashed var(--line);border-radius:12px;padding:16px;background:#fff;margin-top:6px}
+  .gradebox h4{font-size:14px;margin-bottom:12px;color:var(--accent-2)}
+  .gradeRow{display:grid;grid-template-columns:1.4fr 1fr;gap:10px;align-items:center;margin-bottom:9px}
+  .subjRow{display:grid;grid-template-columns:1fr 110px 36px;gap:8px;margin-bottom:8px;align-items:center}
+  .mini{font-size:12.5px;color:var(--ink-soft)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;cursor:pointer;font:inherit;font-weight:700;border-radius:12px;padding:14px 26px;transition:.15s}
+  .btn-primary{background:var(--accent);color:#fff;box-shadow:0 10px 22px -12px var(--accent)}
+  .btn-primary:hover{filter:brightness(1.06)}
+  .btn-ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
+  .btn-row{display:flex;gap:12px;justify-content:flex-end;margin-top:24px;flex-wrap:wrap}
+  .delbtn{background:#fff;border:1px solid var(--line);border-radius:8px;width:36px;height:38px;cursor:pointer;color:var(--bad)}
+  .hide{display:none!important}
+  .err{background:#fbe9e7;border:1px solid #e6b8b1;color:var(--bad);padding:12px 14px;border-radius:10px;font-size:13.5px;margin-top:14px}
+  .verdict{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:6px}
+  .pill{font-weight:700;font-size:13px;padding:7px 14px;border-radius:999px}
+  .pill.track{background:var(--ink);color:#fff}
+  .pill.lvl{background:#efe6d6;color:var(--accent);border:1px solid var(--line)}
+  .deptcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:14px 0 4px}
+  .deptcard{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .deptcard b{display:block;font-size:14px}.deptcard span{font-size:12px;color:var(--ink-soft)}
+  .sem{margin-top:22px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff}
+  .sem-head{background:var(--ink);color:#fff;padding:13px 18px;display:flex;justify-content:space-between;align-items:center;font-weight:700}
+  .sem-head small{font-weight:500;opacity:.85}
+  .slot{padding:14px 18px;border-bottom:1px solid var(--line)}
+  .slot:last-child{border-bottom:none}
+  .slot-top{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink-soft);margin-bottom:8px}
+  .tag-must{color:var(--bad);font-weight:700}
+  .pick{margin:8px 0}
+  .pick-h{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+  .pick .name{font-weight:700;font-size:15.5px}
+  .pick .why{font-size:12px;color:var(--accent-2);background:#eef2ec;padding:2px 9px;border-radius:6px}
+  .pick .why.core{color:#7a3b1f;background:#f4e6da}
+  .pick .desc{font-size:12.5px;color:var(--ink-soft);margin-top:3px}
+  .alts{font-size:12.5px;color:var(--ink-soft);margin-top:8px}
+  .legend{font-size:12.5px;color:var(--ink-soft);margin-top:18px;border-top:1px dashed var(--line);padding-top:14px;line-height:1.8}
+  .legend .why{padding:1px 7px;border-radius:5px}
+  .note{font-size:12px;color:var(--ink-soft);margin-top:26px;text-align:center;line-height:1.7}
+  @media print{body{background:#fff;padding:0}.panel{box-shadow:none}.btn-row,.crest{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="crest">SEONGPO HIGH SCHOOL</div>
+    <h1 class="display">고교학점제 선택과목 추천</h1>
+    <p class="sub">성포고 2026 입학생 교육과정 편제표 · 학과 자료 · 5개 대학 공동연구 기반 맞춤 설계</p>
+  </header>
+
+  <div id="form">
+    <section class="panel">
+      <span class="step-tag">STEP 1 · 학년</span>
+      <h2>몇 학년인가요?</h2>
+      <p class="hint">선택과목은 2·3학년에만 편성되어 있어 두 학년만 제공합니다.</p>
+      <div class="seg" id="gradeSeg">
+        <button data-g="2">2학년</button><button data-g="3">3학년</button>
+      </div>
+    </section>
+
+    <section class="panel hide" id="scorePanel">
+      <span class="step-tag">STEP 2 · 성적</span>
+      <h2>성적을 입력해 주세요</h2>
+      <p class="hint" id="scoreHint"></p>
+      <div id="g2score" class="hide">
+        <div class="grid g2">
+          <div class="gradebox"><h4>1학년 1학기 (석차등급 1~5)</h4>
+            <div class="gradeRow"><span>국어</span><select data-k="s1_kor"></select></div>
+            <div class="gradeRow"><span>영어</span><select data-k="s1_eng"></select></div>
+            <div class="gradeRow"><span>수학</span><select data-k="s1_mat"></select></div>
+            <div class="gradeRow"><span>사회</span><select data-k="s1_soc"></select></div>
+            <div class="gradeRow"><span>과학</span><select data-k="s1_sci"></select></div></div>
+          <div class="gradebox"><h4>1학년 2학기 (석차등급 1~5)</h4>
+            <div class="gradeRow"><span>국어</span><select data-k="s2_kor"></select></div>
+            <div class="gradeRow"><span>영어</span><select data-k="s2_eng"></select></div>
+            <div class="gradeRow"><span>수학</span><select data-k="s2_mat"></select></div>
+            <div class="gradeRow"><span>사회</span><select data-k="s2_soc"></select></div>
+            <div class="gradeRow"><span>과학</span><select data-k="s2_sci"></select></div></div>
+        </div>
+        <p class="mini" style="margin-top:10px">가중치 · 수학(최고) &gt; 국어·영어 &gt; 과학 &gt; 사회(최저)</p>
+      </div>
+      <div id="g3score" class="hide">
+        <div class="grid g2">
+          <div class="gradebox"><h4>2학년 1학기 공통 (석차등급 1~5)</h4>
+            <div class="gradeRow"><span>국어</span><select data-k="t1_kor"></select></div>
+            <div class="gradeRow"><span>영어</span><select data-k="t1_eng"></select></div>
+            <div class="gradeRow"><span>수학</span><select data-k="t1_mat"></select></div></div>
+          <div class="gradebox"><h4>2학년 2학기 공통 (석차등급 1~5)</h4>
+            <div class="gradeRow"><span>국어</span><select data-k="t2_kor"></select></div>
+            <div class="gradeRow"><span>영어</span><select data-k="t2_eng"></select></div>
+            <div class="gradeRow"><span>수학</span><select data-k="t2_mat"></select></div></div>
+        </div>
+        <div class="gradebox" style="margin-top:14px">
+          <h4>2학년 때 이수한 선택과목 (학기당 6과목 · 성취도 A~E)</h4>
+          <p class="mini" style="margin-bottom:12px">과목명을 입력하면 가중치가 자동 부여됩니다. (어려운 과목 ▸ 가중치 / 음악·미술·체육 ▸ 0)</p>
+          <div id="selSubs"></div>
+          <button class="btn-ghost" id="addSel" style="margin-top:8px;padding:9px 16px;font-size:13px">＋ 선택과목 추가</button>
+        </div>
+        <p class="mini" style="margin-top:10px">가중치 · 국·영·수(최고) &gt; 어려운 선택과목(물·화·생·지·경제 등) &gt; 일반 선택 &gt; 음악·미술·체육(0)</p>
+      </div>
+    </section>
+
+    <section class="panel hide" id="careerPanel">
+      <span class="step-tag">STEP 3 · 진로</span>
+      <h2>희망 진로를 알려 주세요</h2>
+      <p class="hint">희망 계열은 필수, 희망 학과는 선택입니다. 학과를 모르면 흥미·선호 과목으로 학과까지 추천합니다.</p>
+      <label class="req">희망 계열</label>
+      <select id="field"><option value="">— 계열 선택 —</option></select>
+      <label>희망 학과 <span class="mini">(선택 · 알면 입력하면 더 정밀해집니다)</span></label>
+      <select id="dept"><option value="">— 계열을 먼저 선택하세요 —</option></select>
+      <div id="noDeptBox" class="hide" style="margin-top:16px">
+        <div class="gradebox">
+          <h4>희망 학과가 없으신가요? 아래를 채우면 학과까지 추천합니다</h4>
+          <label>흥미 있는 분야 <span class="mini">(여러 개 선택 가능)</span></label>
+          <div class="seg" id="interestSeg" style="gap:8px"></div>
+          <label style="margin-top:14px">좋아하는 과목 <span class="mini">(여러 개 선택 가능)</span></label>
+          <div class="seg" id="likeSeg" style="gap:8px"></div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-ghost" onclick="location.reload()">처음부터</button>
+        <button class="btn btn-primary" id="goBtn">맞춤 과목 추천 받기</button>
+      </div>
+      <div id="formErr"></div>
+    </section>
+  </div>
+
+  <div id="result" class="hide">
+    <section class="panel">
+      <span class="step-tag">RESULT · 맞춤 추천</span>
+      <h2 id="rTitle"></h2>
+      <div class="verdict" id="rVerdict"></div>
+      <p class="hint" id="rWhy" style="margin-top:8px"></p>
+      <div id="rDepts"></div>
+    </section>
+    <div id="rSemesters"></div>
+    <div class="legend">
+      <b>표기 안내</b><br>
+      · <span class="tag-must">필수</span> = 성적·진로와 무관하게 반드시 이수(편제표 공통 과목)<br>
+      · <span class="why core">핵심</span> 해당 학과 진학의 핵심 과목 · <span class="why">추천</span> 함께 들으면 좋은 과목 · <b>대안</b> 같은 칸 차순위<br>
+      · 이과 계열 핵심/추천은 「경희·고려·성균관·연세·중앙대 공동연구(2023)」 자연계열 14개 학문 분야 권장과목 기준으로 검증했습니다.<br>
+      · 과목 설명은 서울시교육청 「2026 입학생 2022 개정 교육과정 선택 과목 안내서」를 근거로 요약했습니다.
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="window.print()">인쇄 / PDF 저장</button>
+      <button class="btn btn-primary" onclick="location.reload()">다시 추천받기</button>
+    </div>
+    <p class="note">※ 본 추천은 참고용입니다. 최종 수강 신청 전 담임·진로진학 선생님과 반드시 상담하세요.</p>
+  </div>
+</div>
+
+<script>
+/* ===========================================================================
+  [1] 성포고 2026 입학생 교육과정 편제표  ▸  학기별 선택 칸(N택) 구조
+      검증: 선택 과목수 6/6/5/9, 선택 학점 17/17/15/27
+  =========================================================================== */
+const REQUIRED={
+ "2-1":[["문학","국어",4],["대수","수학",4],["영어Ⅰ","영어",4],["스포츠과학","체육",1]],
+ "2-2":[["독서와 작문","국어",4],["미적분Ⅰ","수학",4],["영어Ⅱ","영어",3],["스포츠문화","체육",1]],
+ "3-1":[["화법과 언어","국어",4],["확률과 통계","수학",3],["영어 독해와 작문","영어",4],["스포츠 생활1","체육",2]],
+ "3-2":[["스포츠 생활2","체육",2]]};
+const SLOTS={
+ "2-1":[
+  {pick:1,cr:2,opt:["미술 창작","음악 연주와 창작"]},
+  {pick:1,cr:3,opt:["일본어","중국어","정보"]},
+  {pick:3,cr:3,opt:["세계시민과 지리","역사로 탐구하는 현대세계","사회와 문화","현대사회와 윤리","물리학","화학","생명과학","지구과학"]},
+  {pick:1,cr:3,opt:["스포츠 개론","세계 문화와 영어","일본어","중국어","정보","세계시민과 지리","역사로 탐구하는 현대세계","사회와 문화","현대사회와 윤리","물리학","화학","생명과학","지구과학"]}],
+ "2-2":[
+  {pick:1,cr:2,opt:["미술과 매체","음악과 미디어"]},
+  {pick:1,cr:3,opt:["일본어","중국어","정보"]},
+  {pick:3,cr:3,opt:["한국지리 탐구","동아시아 역사 기행","경제","사회문제 탐구","윤리와 사상","역학과 에너지","물질과 에너지","세포와 물질대사","지구시스템과학"]},
+  {pick:1,cr:3,opt:["운동과 건강","기하","영미 문학 읽기","일본어","중국어","정보","한국지리 탐구","동아시아 역사 기행","경제","사회문제 탐구","윤리와 사상","역학과 에너지","물질과 에너지","세포와 물질대사","지구시스템과학"]}],
+ "3-1":[
+  {pick:1,cr:3,opt:["일본 문화","중국 문화","인공지능 기초","언어생활과 한자","인간과 심리","교육의 이해","보건"]},
+  {pick:3,cr:3,opt:["도시의 미래 탐구","기후변화와 지속가능한 세계","세계사","정치","법과 사회","국제관계의 이해","인문학과 윤리","전자기와 양자","화학 반응의 세계","생물의 유전","행성우주과학","융합과학 탐구"]},
+  {pick:1,cr:3,opt:["음악 감상과 비평","미술 감상과 비평","문학과 영상","주제 탐구 독서","미적분Ⅱ","인공지능 수학","미디어 영어","심화 영어","일본 문화","중국 문화","인공지능 기초","언어생활과 한자","인간과 심리","교육의 이해","보건"]}],
+ "3-2":[
+  {pick:1,cr:3,opt:["일본어 회화","중국어 회화","인공지능 기초","언어생활과 한자","인간과 심리","교육의 이해","보건"]},
+  {pick:7,cr:3,opt:["언어생활 탐구","매체 의사소통","직무 의사소통","수학과제 탐구","실용 통계","실생활 영어 회화","세계문화와 영어","여행지리","역사로 탐구하는 현대세계","금융과 경제생활","윤리문제 탐구","과학의 역사와 문화","기후변화와 환경생태","인간생활과 생명과학","과학과제 연구"]},
+  {pick:1,cr:3,opt:["음악공연 실습","드로잉","언어생활 탐구","매체 의사소통","직무 의사소통","수학과제 탐구","실용 통계","실생활 영어 회화","세계 문화와 영어","여행지리","역사로 탐구하는 현대세계","금융과 경제생활","윤리문제 탐구","과학의 역사와 문화","기후변화와 환경생태","인간생활과 생명과학","과학과제 연구"]}]
+};
+
+/* ===========================================================================
+  [2] 과목 설명  (서울시교육청 2026 입학생 2022 개정 선택 과목 안내서 요약)
+  =========================================================================== */
+const DESC={
+ "문학":"문학 작품을 깊이 감상·창작하며 비판적·창의적 사고를 기르는 과목",
+ "대수":"방정식·함수 등 수학의 기본 구조를 다루는 일반선택 수학",
+ "미적분Ⅰ":"변화율과 적분의 기초(다항함수 중심)를 다루는 과목",
+ "미적분Ⅱ":"지수·로그·삼각함수까지 확장한 미적분 — 자연·공학 진학의 핵심",
+ "기하":"도형과 공간을 좌표·벡터로 분석 — 건축·3D·공학의 기반",
+ "확률과 통계":"자료를 수집·분석하고 불확실성을 다루는 통계적 사고",
+ "인공지능 수학":"AI의 원리를 행렬·최적화 등 수학으로 이해하는 과목",
+ "수학과제 탐구":"관심 주제를 수학적으로 직접 탐구하고 보고서로 정리",
+ "실용 통계":"실생활 데이터를 통계로 해석하는 진로선택 수학",
+ "영어Ⅰ":"진로·전공과 연계한 영어 의사소통 능력을 다지는 과목",
+ "영어Ⅱ":"전공 학습에 필요한 영어 이해·표현 능력 심화",
+ "영어 독해와 작문":"학술·실용 글을 읽고 쓰는 능력을 키우는 과목",
+ "영미 문학 읽기":"영미 소설·시·희곡을 읽으며 영어와 인문 소양을 함양",
+ "심화 영어":"전공 학습을 위한 고급 수준의 영어 능력",
+ "세계 문화와 영어":"영어로 다양한 문화를 이해하고 소통하는 과목",
+ "세계문화와 영어":"영어로 다양한 문화를 이해하고 소통하는 과목",
+ "미디어 영어":"영상·미디어 자료를 활용한 영어 의사소통",
+ "실생활 영어 회화":"일상 상황 중심의 실용 영어 말하기",
+ "화법과 언어":"의사소통 맥락에 맞는 화법과 언어를 탐구하는 과목",
+ "독서와 작문":"읽기와 쓰기를 통합해 사고·표현력을 기르는 과목",
+ "주제 탐구 독서":"한 주제를 깊이 파고드는 독서로 자신만의 관점 형성",
+ "문학과 영상":"문학과 영상을 결합해 창작·비평하는 과목",
+ "언어생활 탐구":"일상의 언어생활을 비판적으로 탐구하는 과목",
+ "매체 의사소통":"미디어를 통한 소통 현상과 문제를 비판적으로 탐구",
+ "직무 의사소통":"직무 상황에서 필요한 실용 국어 능력",
+ "언어생활과 한자":"한자·어휘로 언어생활의 이해를 넓히는 과목",
+ "일본어":"일본어 기초 의사소통 능력을 기르는 과목",
+ "중국어":"중국어 기초 의사소통 능력을 기르는 과목",
+ "일본어 회화":"일상 상황 중심의 일본어 회화",
+ "중국어 회화":"일상 상황 중심의 중국어 회화",
+ "일본 문화":"일본의 생활·전통·대중문화를 이해하는 과목",
+ "중국 문화":"중국인의 일상과 문화적 특성을 이해하는 과목",
+ "세계시민과 지리":"세계의 공간·환경을 세계시민의 관점으로 이해",
+ "한국지리 탐구":"우리 국토의 지리적 특성을 탐구하는 과목",
+ "도시의 미래 탐구":"도시 문제와 지속가능한 도시 설계를 탐구",
+ "여행지리":"여행을 매개로 자연·인문 환경을 통합적으로 이해",
+ "역사로 탐구하는 현대세계":"현대 세계를 역사적 시각으로 탐구하는 과목",
+ "세계사":"인류 역사의 변화 흐름을 탐구하는 과목",
+ "동아시아 역사 기행":"동아시아의 역사·문화유산을 탐구하는 과목",
+ "사회와 문화":"사회·문화 현상을 탐구해 합리적 판단력을 기름",
+ "사회문제 탐구":"사회문제의 원인과 해결을 주체적으로 탐구",
+ "현대사회와 윤리":"현대 사회의 윤리 문제를 비판적으로 성찰",
+ "윤리와 사상":"동·서양 윤리·사회사상을 탐구하는 과목",
+ "인문학과 윤리":"고전을 통해 삶의 의미를 윤리적으로 성찰",
+ "윤리문제 탐구":"구체적 윤리 쟁점을 탐구·토론하는 과목",
+ "정치":"민주 시민의 정치적 사고력과 참여 역량",
+ "법과 사회":"법의 원리와 생활 속 법 문제를 다루는 과목",
+ "경제":"경제 현상을 이해하고 합리적으로 의사결정하는 과목",
+ "금융과 경제생활":"실생활 금융·경제 의사결정 역량을 기르는 과목",
+ "국제관계의 이해":"국제 사회의 협력과 갈등을 이해하는 과목",
+ "물리학":"자연 현상의 법칙을 탐구하는 기초 과학 — 이공·의약 핵심",
+ "화학":"물질의 구조·성질·반응을 탐구 — 이공·의약 핵심",
+ "생명과학":"생명 현상의 원리를 탐구 — 의약·생명 분야 핵심",
+ "지구과학":"지구와 우주의 현상을 통합적으로 이해하는 과목",
+ "역학과 에너지":"힘·운동·에너지를 심화 — 물리·기계·전자 진로",
+ "전자기와 양자":"전자기·양자 현상을 심화 — 전기전자·물리 진로",
+ "물질과 에너지":"물질 변화와 에너지를 심화 — 화학·재료 진로",
+ "화학 반응의 세계":"화학 반응의 원리를 심화 — 화학·재료 진로",
+ "세포와 물질대사":"세포 수준의 생명 현상 심화 — 생명·의약 진로",
+ "생물의 유전":"유전의 원리를 심화 — 생명·의약 진로",
+ "지구시스템과학":"지구 시스템의 상호작용을 심화하는 과목",
+ "행성우주과학":"행성·우주 현상을 심화 — 천문·지구 진로",
+ "융합과학 탐구":"과학 융합 주제를 실험·탐구하는 과목",
+ "과학과제 연구":"과학 연구 과정을 직접 수행하는 과목",
+ "기후변화와 환경생태":"기후·생태 위기를 과학적으로 탐구하는 과목",
+ "기후변화와 지속가능한 세계":"기후변화와 지속가능성을 사회적으로 탐구",
+ "인간생활과 생명과학":"생활 속 생명과학의 응용을 다루는 과목",
+ "과학의 역사와 문화":"과학의 발전 과정과 사회적 의미를 탐구",
+ "정보":"컴퓨팅 사고력과 문제 해결 — SW·AI의 기반",
+ "인공지능 기초":"인공지능의 기본 개념과 활용을 익히는 과목",
+ "인간과 심리":"인간의 마음과 행동을 심리학적으로 이해",
+ "교육의 이해":"교육의 의미와 배움·가르침의 원리를 다루는 과목",
+ "보건":"건강의 가치와 건강관리 역량을 기르는 과목",
+ "미술 창작":"확장된 매체로 미술을 창의적으로 표현하는 과목",
+ "미술과 매체":"매체를 활용한 현대 미술 표현을 익히는 과목",
+ "미술 감상과 비평":"미술 작품·미술사를 비평적으로 탐구",
+ "드로잉":"드로잉을 통해 표현의 기초를 다지는 과목",
+ "음악 연주와 창작":"연주·창작 활동으로 음악적 표현력을 기름",
+ "음악과 미디어":"미디어와 결합한 음악 표현을 다루는 과목",
+ "음악 감상과 비평":"음악을 감상·비평하며 음악적 안목을 기름",
+ "음악공연 실습":"무대 공연 실습으로 연주 역량을 기르는 과목",
+ "스포츠 개론":"스포츠의 가치와 역할을 이해하는 체육 과목",
+ "운동과 건강":"운동을 통한 건강 생활 유지 역량을 기름",
+ "스포츠과학":"스포츠를 과학적으로 이해하는 체육 과목",
+ "스포츠문화":"스포츠를 문화적 관점에서 이해하는 체육 과목",
+ "스포츠 생활1":"생활 속 스포츠 실천 역량을 기르는 과목",
+ "스포츠 생활2":"생활 속 스포츠 실천 역량을 기르는 과목"
+};
+
+/* 과목 메타 : track(이과/문과/공통/예체능/교양), diff(난이도 1~3) */
+function meta(s){
+ const sci=["물리학","화학","생명과학","지구과학","지구시스템과학","세포와 물질대사","역학과 에너지","물질과 에너지","전자기와 양자","화학 반응의 세계","생물의 유전","행성우주과학","융합과학 탐구","과학과제 연구","인간생활과 생명과학","기후변화와 환경생태","과학의 역사와 문화"];
+ const ms=["미적분Ⅱ","기하","인공지능 수학","수학과제 탐구","실용 통계"];
+ const hum=["세계시민과 지리","역사로 탐구하는 현대세계","사회와 문화","현대사회와 윤리","한국지리 탐구","동아시아 역사 기행","경제","사회문제 탐구","윤리와 사상","인문학과 윤리","세계사","정치","법과 사회","국제관계의 이해","도시의 미래 탐구","기후변화와 지속가능한 세계","금융과 경제생활","윤리문제 탐구","여행지리"];
+ const lang=["일본어","중국어","일본 문화","중국 문화","일본어 회화","중국어 회화","언어생활과 한자","영미 문학 읽기","심화 영어","미디어 영어","세계 문화와 영어","세계문화와 영어","실생활 영어 회화","문학과 영상","주제 탐구 독서","언어생활 탐구","매체 의사소통","직무 의사소통"];
+ const art=["미술 창작","음악 연주와 창작","미술과 매체","음악과 미디어","음악 감상과 비평","미술 감상과 비평","음악공연 실습","드로잉"];
+ const pe=["스포츠 개론","운동과 건강"];
+ const lib=["인공지능 기초","정보","인간과 심리","교육의 이해","보건"];
+ if(sci.includes(s)||ms.includes(s)) return {track:"이과",diff:3};
+ if(s==="정보"||s==="인공지능 기초") return {track:"공통",diff:2};
+ if(hum.includes(s)) return {track:"문과",diff:(["경제","정치","법과 사회","윤리와 사상","인문학과 윤리","국제관계의 이해"].includes(s)?3:2)};
+ if(lang.includes(s)) return {track:"문과",diff:1};
+ if(art.includes(s)||pe.includes(s)) return {track:"예체능",diff:1};
+ if(lib.includes(s)) return {track:"교양",diff:1};
+ return {track:"공통",diff:2};
+}
+
+/* ===========================================================================
+  [3] 학과 ▸ 핵심/추천 과목  (제공 학과 자료 6계열 약 94학과)
+      이과 계열(공학·자연·의료보건)은 5개 대학 공동연구 <표 IV-14·15>
+      자연계열 14개 학문 분야 핵심/권장과목 기준으로 검증·보정.
+      [name,[핵심...],[추천...]] · 모두 2026 편제표 과목명 기준.
+  =========================================================================== */
+const TRACK={공학계열:"이과",자연계열:"이과",의료보건계열:"이과",
+ 인문계열:"문과",사회계열:"문과",교육계열:"문과",예체능계열:"예체능"};
+const RAW={
+ 공학계열:[
+  ["건축공학과",["물리학","미적분Ⅱ","기하"],["화학","정보","도시의 미래 탐구","융합과학 탐구"]],
+  ["건축학과",["미술 창작","물리학","기하"],["도시의 미래 탐구","미술과 매체","미적분Ⅱ","드로잉"]],
+  ["고분자공학과",["화학","물질과 에너지","미적분Ⅱ"],["화학 반응의 세계","물리학","융합과학 탐구"]],
+  ["교통공학과",["물리학","미적분Ⅱ","도시의 미래 탐구"],["정보","실용 통계","경제"]],
+  ["기계공학과",["물리학","역학과 에너지","미적분Ⅱ"],["화학","기하","전자기와 양자","융합과학 탐구"]],
+  ["기계설계공학과",["물리학","역학과 에너지","미적분Ⅱ"],["화학","기하","정보","융합과학 탐구"]],
+  ["도시공학과",["도시의 미래 탐구","물리학","미적분Ⅱ"],["세계시민과 지리","한국지리 탐구","정보","경제"]],
+  ["멀티미디어학과",["정보","인공지능 기초","미술과 매체"],["인공지능 수학","매체 의사소통","문학과 영상"]],
+  ["산업공학과",["미적분Ⅱ","기하","실용 통계"],["정보","수학과제 탐구","경제","인공지능 수학"]],
+  ["생명공학과",["생명과학","화학","세포와 물질대사"],["생물의 유전","미적분Ⅱ","융합과학 탐구"]],
+  ["생명자원공학과",["생명과학","화학","세포와 물질대사"],["인간생활과 생명과학","융합과학 탐구","미적분Ⅱ"]],
+  ["섬유공학과",["화학","물질과 에너지","물리학"],["미적분Ⅱ","미술 창작","화학 반응의 세계"]],
+  ["소프트웨어공학과",["정보","인공지능 기초","미적분Ⅱ"],["인공지능 수학","수학과제 탐구","실용 통계"]],
+  ["식품공학과",["화학","생명과학","세포와 물질대사"],["물질과 에너지","인간생활과 생명과학","미적분Ⅱ"]],
+  ["신소재공학과",["물리학","화학","물질과 에너지"],["화학 반응의 세계","미적분Ⅱ","융합과학 탐구"]],
+  ["에너지자원공학과",["물리학","화학","미적분Ⅱ"],["지구과학","지구시스템과학","기후변화와 환경생태"]],
+  ["자동차공학과",["물리학","역학과 에너지","미적분Ⅱ"],["화학","전자기와 양자","정보","기하"]],
+  ["재료공학과",["물리학","화학","물질과 에너지"],["화학 반응의 세계","미적분Ⅱ","융합과학 탐구"]],
+  ["전기공학과",["물리학","전자기와 양자","미적분Ⅱ"],["화학","정보","기하"]],
+  ["전자공학과",["물리학","전자기와 양자","미적분Ⅱ"],["화학","정보","인공지능 기초"]],
+  ["정보통신공학과",["물리학","전자기와 양자","정보"],["미적분Ⅱ","인공지능 기초","인공지능 수학"]],
+  ["제어계측공학과",["물리학","전자기와 양자","미적분Ⅱ"],["정보","인공지능 기초","기하"]],
+  ["컴퓨터공학과",["정보","인공지능 기초","미적분Ⅱ"],["인공지능 수학","수학과제 탐구","물리학"]],
+  ["인공지능학과",["정보","인공지능 기초","인공지능 수학"],["미적분Ⅱ","수학과제 탐구","실용 통계","물리학"]],
+  ["인공지능융합학과",["인공지능 기초","정보","인공지능 수학"],["미적분Ⅱ","실용 통계","사회문제 탐구","매체 의사소통"]],
+  ["데이터사이언스학과",["실용 통계","인공지능 수학","정보"],["미적분Ⅱ","수학과제 탐구","인공지능 기초","경제"]],
+  ["빅데이터학과",["실용 통계","정보","인공지능 수학"],["미적분Ⅱ","수학과제 탐구","인공지능 기초","사회문제 탐구"]],
+  ["정보보안학과",["정보","인공지능 기초","미적분Ⅱ"],["인공지능 수학","수학과제 탐구","물리학"]],
+  ["토목공학과",["물리학","역학과 에너지","미적분Ⅱ"],["지구시스템과학","도시의 미래 탐구","기하"]],
+  ["항공우주공학과",["물리학","역학과 에너지","미적분Ⅱ"],["전자기와 양자","행성우주과학","기하"]],
+  ["항공운항학과",["물리학","미적분Ⅱ","세계 문화와 영어"],["지구과학","실생활 영어 회화"]],
+  ["해양공학과",["물리학","지구과학","미적분Ⅱ"],["지구시스템과학","화학","기후변화와 환경생태"]],
+  ["화장품과학과",["화학","생명과학","세포와 물질대사"],["화학 반응의 세계","물질과 에너지","인간생활과 생명과학"]],
+  ["화학공학과",["화학","물질과 에너지","미적분Ⅱ"],["화학 반응의 세계","물리학","융합과학 탐구"]],
+  ["환경공학과",["화학","지구과학","기후변화와 환경생태"],["생명과학","기후변화와 지속가능한 세계","융합과학 탐구"]]],
+ 교육계열:[
+  ["교과 관련 교육과(국·영·수·사·과 등)",["교육의 이해","인간과 심리"],["문학","사회와 문화","주제 탐구 독서","미적분Ⅱ","생명과학"]],
+  ["교육학과",["교육의 이해","인간과 심리","사회와 문화"],["사회문제 탐구","윤리문제 탐구","현대사회와 윤리"]],
+  ["초등교육과",["교육의 이해","인간과 심리","문학"],["사회와 문화","음악 연주와 창작","미술 창작","운동과 건강","주제 탐구 독서"]]],
+ 사회계열:[
+  ["경영학과",["경제","사회와 문화","금융과 경제생활"],["실용 통계","수학과제 탐구","정보","미적분Ⅱ"]],
+  ["경제학과",["경제","금융과 경제생활","미적분Ⅱ"],["실용 통계","수학과제 탐구","사회문제 탐구"]],
+  ["광고홍보학과",["사회와 문화","매체 의사소통","사회문제 탐구"],["문학과 영상","미디어 영어","인간과 심리"]],
+  ["국제학과",["국제관계의 이해","세계 문화와 영어","정치"],["세계사","경제","사회와 문화"]],
+  ["금융보험학과",["경제","금융과 경제생활","실용 통계"],["미적분Ⅱ","수학과제 탐구","사회문제 탐구"]],
+  ["농업경제학과",["경제","사회와 문화","금융과 경제생활"],["생명과학","사회문제 탐구","실용 통계"]],
+  ["무역학과",["경제","국제관계의 이해","세계 문화와 영어"],["금융과 경제생활","사회와 문화"]],
+  ["법학과",["법과 사회","정치","현대사회와 윤리"],["윤리와 사상","사회문제 탐구","국제관계의 이해"]],
+  ["보건행정학과",["보건","사회와 문화","사회문제 탐구"],["경제","인간과 심리","정치"]],
+  ["부동산학과",["경제","도시의 미래 탐구","금융과 경제생활"],["법과 사회","사회와 문화","한국지리 탐구"]],
+  ["사회복지학과",["사회와 문화","사회문제 탐구","인간과 심리"],["현대사회와 윤리","법과 사회","보건"]],
+  ["사회학과",["사회와 문화","사회문제 탐구","현대사회와 윤리"],["실용 통계","정치","인간과 심리"]],
+  ["산업경영학과",["경제","실용 통계","사회와 문화"],["정보","수학과제 탐구","금융과 경제생활"]],
+  ["세무회계학과",["경제","금융과 경제생활","실용 통계"],["법과 사회","미적분Ⅱ","사회와 문화"]],
+  ["신문방송학과",["매체 의사소통","사회와 문화","사회문제 탐구"],["문학과 영상","미디어 영어","현대사회와 윤리"]],
+  ["아동복지학과",["인간과 심리","사회와 문화","교육의 이해"],["사회문제 탐구","보건","현대사회와 윤리"]],
+  ["정치외교학과",["정치","국제관계의 이해","법과 사회"],["세계사","사회문제 탐구","현대사회와 윤리"]],
+  ["지리학과",["세계시민과 지리","한국지리 탐구","도시의 미래 탐구"],["지구과학","여행지리","기후변화와 환경생태"]],
+  ["항공서비스학과",["세계 문화와 영어","일본어","중국어"],["실생활 영어 회화","사회와 문화"]],
+  ["행정학과",["정치","법과 사회","사회문제 탐구"],["경제","현대사회와 윤리","사회와 문화"]],
+  ["호텔경영학과",["경제","세계 문화와 영어","사회와 문화"],["일본어","중국어","금융과 경제생활"]],
+  ["회계학과",["경제","금융과 경제생활","실용 통계"],["미적분Ⅱ","수학과제 탐구","법과 사회"]]],
+ 의료보건계열:[
+  ["간호학과",["생명과학","세포와 물질대사","화학"],["생물의 유전","보건","인간생활과 생명과학"]],
+  ["물리치료학과",["생명과학","운동과 건강","세포와 물질대사"],["보건","인간생활과 생명과학","스포츠 개론"]],
+  ["수의학과",["생명과학","화학","세포와 물질대사"],["생물의 유전","미적분Ⅱ","융합과학 탐구"]],
+  ["약학과",["화학","생명과학","세포와 물질대사"],["화학 반응의 세계","물질과 에너지","생물의 유전","미적분Ⅱ"]],
+  ["응급구조학과",["생명과학","보건","세포와 물질대사"],["화학","운동과 건강","인간생활과 생명과학"]],
+  ["의예과",["생명과학","화학","세포와 물질대사"],["생물의 유전","물리학","미적분Ⅱ","융합과학 탐구"]],
+  ["임상병리학과",["생명과학","화학","세포와 물질대사"],["생물의 유전","인간생활과 생명과학","화학 반응의 세계"]],
+  ["재활치료학과",["생명과학","인간과 심리","운동과 건강"],["보건","세포와 물질대사","사회와 문화"]],
+  ["치기공학과",["화학","생명과학","미술 창작"],["물질과 에너지","세포와 물질대사","미술과 매체"]],
+  ["치위생학과",["생명과학","화학","보건"],["세포와 물질대사","인간생활과 생명과학","인간과 심리"]],
+  ["치의예과",["생명과학","화학","세포와 물질대사"],["생물의 유전","물리학","미적분Ⅱ"]],
+  ["한의예과",["생명과학","화학","세포와 물질대사"],["윤리와 사상","생물의 유전","인문학과 윤리"]]],
+ 인문계열:[
+  ["고고학과",["역사로 탐구하는 현대세계","세계사","동아시아 역사 기행"],["세계시민과 지리","인문학과 윤리","주제 탐구 독서"]],
+  ["국어국문학과",["문학","주제 탐구 독서","화법과 언어"],["언어생활 탐구","문학과 영상","언어생활과 한자"]],
+  ["동양어학과",["일본어","중국어","일본 문화"],["중국 문화","언어생활과 한자","세계사"]],
+  ["문헌정보학과",["주제 탐구 독서","정보","사회와 문화"],["매체 의사소통","문학","인공지능 기초"]],
+  ["문화재보존학과",["역사로 탐구하는 현대세계","화학","미술 감상과 비평"],["동아시아 역사 기행","세계사","물질과 에너지"]],
+  ["문화콘텐츠학과",["문학과 영상","매체 의사소통","사회와 문화"],["역사로 탐구하는 현대세계","미술과 매체","음악과 미디어"]],
+  ["사학과",["역사로 탐구하는 현대세계","세계사","동아시아 역사 기행"],["인문학과 윤리","세계시민과 지리","주제 탐구 독서"]],
+  ["서양어학과",["세계 문화와 영어","영미 문학 읽기","심화 영어"],["세계사","언어생활 탐구","미디어 영어"]],
+  ["심리학과",["인간과 심리","사회와 문화","생명과학"],["실용 통계","사회문제 탐구","윤리문제 탐구"]],
+  ["영어영문학과",["영미 문학 읽기","심화 영어","세계 문화와 영어"],["문학과 영상","미디어 영어","실생활 영어 회화"]],
+  ["인류학과",["사회와 문화","세계시민과 지리","역사로 탐구하는 현대세계"],["인문학과 윤리","세계사","사회문제 탐구"]],
+  ["철학과",["윤리와 사상","인문학과 윤리","현대사회와 윤리"],["윤리문제 탐구","주제 탐구 독서","역사로 탐구하는 현대세계"]],
+  ["통번역학과",["세계 문화와 영어","심화 영어","영미 문학 읽기"],["일본어","중국어","언어생활 탐구"]]],
+ 자연계열:[
+  ["농생물학과",["생명과학","화학","세포와 물질대사"],["생물의 유전","인간생활과 생명과학","기후변화와 환경생태"]],
+  ["대기과학과",["물리학","지구과학","지구시스템과학"],["행성우주과학","화학","미적분Ⅱ"]],
+  ["동물자원학과",["생명과학","화학","세포와 물질대사"],["생물의 유전","인간생활과 생명과학"]],
+  ["물리학과",["물리학","역학과 에너지","미적분Ⅱ"],["전자기와 양자","기하","행성우주과학"]],
+  ["생명과학과",["생명과학","세포와 물질대사","생물의 유전"],["화학","인간생활과 생명과학","융합과학 탐구"]],
+  ["수학과",["미적분Ⅱ","기하","수학과제 탐구"],["실용 통계","인공지능 수학","물리학"]],
+  ["식품영양학과",["화학","생명과학","세포와 물질대사"],["인간생활과 생명과학","보건","물질과 에너지"]],
+  ["원예학과",["생명과학","화학","세포와 물질대사"],["기후변화와 환경생태","인간생활과 생명과학"]],
+  ["의류학과",["미술 창작","화학","사회와 문화"],["미술과 매체","물질과 에너지","경제"]],
+  ["조경학과",["생명과학","미술 창작","도시의 미래 탐구"],["지구시스템과학","기후변화와 환경생태","세계시민과 지리"]],
+  ["지질학과",["지구과학","지구시스템과학","화학"],["행성우주과학","물리학","기후변화와 환경생태"]],
+  ["천문학과",["물리학","행성우주과학","미적분Ⅱ"],["지구과학","지구시스템과학","전자기와 양자"]],
+  ["통계학과",["미적분Ⅱ","실용 통계","수학과제 탐구"],["인공지능 수학","정보","경제"]],
+  ["화학과",["화학","물질과 에너지","화학 반응의 세계"],["미적분Ⅱ","물리학","융합과학 탐구"]]],
+ 예체능계열:[
+  ["음악학과 (참고)",["음악 연주와 창작","음악 감상과 비평","음악과 미디어"],["음악공연 실습","문학과 영상"]],
+  ["미술·디자인학과 (참고)",["미술 창작","미술과 매체","미술 감상과 비평"],["드로잉","문학과 영상","정보"]],
+  ["체육학과 (참고)",["스포츠 개론","운동과 건강","생명과학"],["인간과 심리","보건","인간생활과 생명과학"]]]
+};
+const DEPTS={};
+Object.keys(RAW).forEach(f=>DEPTS[f]={track:TRACK[f],
+ list:RAW[f].map(([name,core,rec])=>({name,core,rec}))});
+
+const INTEREST={
+ "사람·심리·상담":["인문계열","사회계열","교육계열"],"경제·경영·창업":["사회계열"],
+ "법·정치·행정":["사회계열"],"언어·문학·글쓰기":["인문계열","교육계열"],
+ "역사·철학·문화":["인문계열"],"미디어·콘텐츠":["사회계열","인문계열"],
+ "수학·데이터":["자연계열","공학계열"],"컴퓨터·AI":["공학계열"],
+ "실험·자연탐구":["자연계열"],"기계·전자·로봇":["공학계열"],
+ "생명·의학·건강":["의료보건계열","자연계열"],"환경·지구·우주":["자연계열","공학계열"],
+ "예술·디자인":["예체능계열"],"교육·가르치는 일":["교육계열"]};
+const LIKES={
+ "국어":["인문계열","교육계열"],"영어":["인문계열","사회계열"],"수학":["자연계열","공학계열"],
+ "사회·역사":["사회계열","인문계열"],"윤리·철학":["인문계열"],
+ "과학(물·화·생·지)":["자연계열","의료보건계열","공학계열"],"정보·코딩":["공학계열"],
+ "미술":["예체능계열"],"음악":["예체능계열"],"체육":["예체능계열","의료보건계열"]};
+
+/* ===========================================================================
+  [4] UI + 추천 엔진
+  =========================================================================== */
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+const STATE={grade:null,scores:{},selSubs:[],field:"",dept:"",interests:[],likes:[]};
+
+$$('#g2score select, #g3score select').forEach(sel=>{
+ sel.innerHTML='<option value="">-</option>'+[1,2,3,4,5].map(n=>`<option value="${n}">${n}등급</option>`).join('');
+ sel.onchange=e=>STATE.scores[sel.dataset.k]=e.target.value;});
+
+$$('#gradeSeg button').forEach(b=>b.onclick=()=>{
+ $$('#gradeSeg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');STATE.grade=b.dataset.g;
+ $('#scorePanel').classList.remove('hide');$('#careerPanel').classList.remove('hide');
+ if(STATE.grade==='2'){$('#g2score').classList.remove('hide');$('#g3score').classList.add('hide');
+  $('#scoreHint').textContent='2학년은 1학년 학기별 국·영·수·사·과 석차등급(5등급제)을 입력합니다. (난이도 높은 과목 추천 시 반영 / 필수과목은 성적과 무관)';}
+ else{$('#g3score').classList.remove('hide');$('#g2score').classList.add('hide');
+  $('#scoreHint').textContent='3학년은 2학년 학기별 국·영·수 + 이수한 선택과목을 입력합니다. (가중치는 과목 난이도에 따라 자동 부여)';
+  if(STATE.selSubs.length===0)for(let i=0;i<3;i++)addSelRow();}
+ $('#scorePanel').scrollIntoView({behavior:'smooth',block:'start'});});
+
+function addSelRow(){
+ const id=Date.now()+Math.random();
+ const row=document.createElement('div');row.className='subjRow';
+ row.innerHTML=`<input type="text" placeholder="예: 물리학 / 화학 / 음악과 미디어" data-id="${id}">
+  <select data-id="${id}"><option value="">성취도</option>${["A","B","C","D","E"].map(g=>`<option>${g}</option>`).join('')}</select>
+  <button class="delbtn" title="삭제">✕</button>`;
+ row.querySelector('.delbtn').onclick=()=>{row.remove();syncSel();};
+ row.querySelector('input').oninput=syncSel;row.querySelector('select').onchange=syncSel;
+ $('#selSubs').appendChild(row);syncSel();}
+function syncSel(){STATE.selSubs=$$('#selSubs .subjRow').map(r=>({
+ name:r.querySelector('input').value.trim(),grade:r.querySelector('select').value}));}
+$('#addSel').onclick=addSelRow;
+
+$('#field').innerHTML='<option value="">— 계열 선택 —</option>'+
+ Object.keys(DEPTS).map(f=>`<option>${f}</option>`).join('');
+Object.keys(INTEREST).forEach(k=>{const b=document.createElement('button');b.type='button';b.textContent=k;
+ b.style.minWidth='auto';b.onclick=()=>{b.classList.toggle('on');STATE.interests=$$('#interestSeg .on').map(x=>x.textContent);};
+ $('#interestSeg').appendChild(b);});
+Object.keys(LIKES).forEach(k=>{const b=document.createElement('button');b.type='button';b.textContent=k;
+ b.style.minWidth='auto';b.onclick=()=>{b.classList.toggle('on');STATE.likes=$$('#likeSeg .on').map(x=>x.textContent);};
+ $('#likeSeg').appendChild(b);});
+$('#field').onchange=e=>{STATE.field=e.target.value;const d=$('#dept');
+ if(!STATE.field){d.innerHTML='<option value="">— 계열을 먼저 선택하세요 —</option>';return;}
+ d.innerHTML='<option value="">— 희망 학과 (모르면 비워두세요) —</option>'+
+  DEPTS[STATE.field].list.map(x=>`<option>${x.name}</option>`).join('');
+ $('#noDeptBox').classList.remove('hide');};
+$('#dept').onchange=e=>{STATE.dept=e.target.value;};
+
+function weightedGrade(){
+ if(STATE.grade==='2'){
+  const W={kor:.8,eng:.8,mat:1.0,soc:.3,sci:.5};let n=0,d=0;
+  ['s1','s2'].forEach(s=>Object.keys(W).forEach(k=>{const v=+STATE.scores[`${s}_${k}`];if(v){n+=v*W[k];d+=W[k];}}));
+  return d?n/d:null;
+ }else{
+  let n=0,d=0;
+  ['t1','t2'].forEach(s=>['kor','eng','mat'].forEach(k=>{const v=+STATE.scores[`${s}_${k}`];if(v){n+=v;d+=1;}}));
+  const aMap={A:1,B:2,C:3,D:4,E:5};
+  STATE.selSubs.forEach(o=>{if(!o.name||!o.grade)return;const m=meta(o.name);let w=.4;
+   if(m.track==='예체능')w=0;else if(m.diff>=3)w=.6;else if(m.track==='교양')w=.3;
+   if(w>0){n+=aMap[o.grade]*w;d+=w;}});
+  return d?n/d:null;}}
+function levelOf(g){
+ if(g===null)return{lab:"성적 미입력",cap:3,note:"성적을 입력하면 난이도 조절이 더 정확해집니다."};
+ if(g<=1.8)return{lab:"최상위권",cap:3,note:"고난도 진로심화 과목을 적극 추천했습니다."};
+ if(g<=2.6)return{lab:"상위권",cap:3,note:"진로 핵심 위주로 고난도 과목을 배치했습니다."};
+ if(g<=3.5)return{lab:"중위권",cap:2,note:"진로 핵심은 유지하되 부담이 큰 과목은 대안을 함께 제시했습니다."};
+ return{lab:"기초 강화 권장",cap:2,note:"필수·진로 핵심은 유지하고, 그 외에는 성취 부담이 적은 과목을 우선했습니다."};}
+
+function scoreSubject(s,prof,lvl){
+ const m=meta(s);let sc=0,tag="진로 연계 추천",isCore=false;
+ if(prof.core.some(k=>s.includes(k)||k.includes(s))){sc+=14;tag="학과 핵심";isCore=true;}
+ else if(prof.rec.some(k=>s.includes(k)||k.includes(s))){sc+=8;tag="학과 추천";}
+ if(prof.track==='이과'){if(m.track==='이과')sc+=6;if(m.track==='문과')sc-=5;}
+ else if(prof.track==='문과'){if(m.track==='문과')sc+=6;if(m.track==='이과')sc-=5;}
+ else if(prof.track==='예체능'){if(m.track==='예체능')sc+=8;}
+ if(m.track==='교양'||m.track==='공통')sc+=1;
+ STATE.likes.forEach(l=>{
+  if(l.includes('과학')&&m.track==='이과')sc+=2;
+  if((l==='사회·역사'||l==='윤리·철학')&&m.track==='문과')sc+=2;
+  if(l==='정보·코딩'&&(s.includes('정보')||s.includes('인공지능')))sc+=3;
+  if((l==='미술'||l==='음악'||l==='체육')&&m.track==='예체능')sc+=2;
+  if(l==='수학'&&(s.includes('미적분')||s.includes('기하')||s.includes('통계')||s.includes('수학')))sc+=3;});
+ if(m.diff>lvl.cap)sc-=7;
+ if(m.diff===3&&lvl.cap>=3&&isCore)sc+=1;
+ return{s,sc,tag,isCore,diff:m.diff};}
+
+function recommendDept(){
+ const t={};
+ STATE.interests.forEach(i=>(INTEREST[i]||[]).forEach(f=>t[f]=(t[f]||0)+2));
+ STATE.likes.forEach(l=>(LIKES[l]||[]).forEach(f=>t[f]=(t[f]||0)+1.5));
+ if(STATE.field)t[STATE.field]=(t[STATE.field]||0)+3;
+ const fields=Object.keys(t).sort((a,b)=>t[b]-t[a]);const pick=[];
+ fields.forEach(f=>{if(pick.length>=5||!DEPTS[f])return;
+  DEPTS[f].list.slice(0,2).forEach(d=>{if(pick.length<5)pick.push({...d,field:f});});});
+ if(pick.length<3&&STATE.field)DEPTS[STATE.field].list.forEach(d=>{
+  if(pick.length<3&&!pick.find(p=>p.name===d.name))pick.push({...d,field:STATE.field});});
+ return pick;}
+
+function run(){
+ $('#formErr').innerHTML='';
+ if(!STATE.grade)return err("학년을 선택해 주세요.");
+ if(!STATE.field)return err("희망 계열을 선택해 주세요.");
+ const hasDept=!!STATE.dept;
+ if(!hasDept&&STATE.interests.length===0&&STATE.likes.length===0)
+  return err("희망 학과가 없으면, 흥미 있는 분야 또는 좋아하는 과목을 1개 이상 선택해 주세요.");
+ const g=weightedGrade(),lvl=levelOf(g);
+ let profDepts,headProf;
+ if(hasDept){
+  const o=DEPTS[STATE.field].list.find(x=>x.name===STATE.dept);
+  headProf={...o,track:DEPTS[STATE.field].track,field:STATE.field};profDepts=[headProf];
+ }else{
+  profDepts=recommendDept();
+  const core=[...new Set(profDepts.flatMap(d=>d.core))];
+  const rec=[...new Set(profDepts.flatMap(d=>d.rec))];
+  headProf={name:"추천 학과군 종합",core,rec,
+   track:DEPTS[(profDepts[0]||{}).field||STATE.field].track,field:STATE.field};}
+
+ $('#form').classList.add('hide');$('#result').classList.remove('hide');
+ $('#rTitle').textContent=`${STATE.grade}학년 · ${hasDept?STATE.dept:STATE.field} 맞춤 설계`;
+ const tk=headProf.track==='이과'?'이과 (자연·이공·의약)':headProf.track==='문과'?'문과 (인문·사회·교육)':'예체능';
+ $('#rVerdict').innerHTML=`<span class="pill track">진로 적합도 : ${tk}</span>`+
+  `<span class="pill lvl">성적 수준 : ${lvl.lab}${g!==null?` (가중평균 ${g.toFixed(2)})`:''}</span>`;
+ $('#rWhy').textContent=`${tk} 계열 과목 중심으로 배치했습니다. ${lvl.note}`;
+ if(!hasDept)$('#rDepts').innerHTML=`<p class="hint" style="margin:14px 0 4px">희망 학과 미입력 → 흥미·선호 기반 추천 학과 (${profDepts.length}개)</p>`+
+  `<div class="deptcards">`+profDepts.map(d=>`<div class="deptcard"><b>${d.name}</b><span>${d.field}</span></div>`).join('')+`</div>`;
+ else $('#rDepts').innerHTML='';
+
+ const order=STATE.grade==='2'?["2-1","2-2"]:["3-1","3-2"];
+ const wrap=$('#rSemesters');wrap.innerHTML='';
+ const taken=new Set();
+ order.forEach(sem=>{
+  let html=`<div class="sem"><div class="sem-head"><span>${sem.replace('-','학년 ')}학기</span>
+   <small>선택 ${selPick(sem)}과목 · 필수 포함 ${totalCr(sem)}학점</small></div>`;
+  REQUIRED[sem].forEach(([n,area,cr])=>{
+   html+=`<div class="slot"><div class="slot-top"><span class="tag-must">필수 이수</span><span>${cr}학점 · ${area}</span></div>
+    <div class="pick"><div class="pick-h"><span class="name">${n}</span><span class="why">성적·진로 무관 필수</span></div>
+    ${DESC[n]?`<div class="desc">${DESC[n]}</div>`:''}</div></div>`;});
+  SLOTS[sem].forEach((slot,si)=>{
+   const ranked=slot.opt.map(s=>scoreSubject(s,headProf,lvl))
+     .filter(x=>!taken.has(x.s)).sort((a,b)=>b.sc-a.sc);
+   const chosen=ranked.slice(0,slot.pick);
+   chosen.forEach(c=>taken.add(c.s));
+   const alts=ranked.slice(slot.pick,slot.pick+3).filter(x=>x.sc>-40).map(x=>x.s);
+   html+=`<div class="slot"><div class="slot-top">
+    <span>선택 칸 ${si+1} · <b>${slot.opt.length}과목 중 ${slot.pick}택</b></span>
+    <span>${slot.cr}학점${slot.pick>1?` × ${slot.pick}`:''}</span></div>`;
+   chosen.forEach(c=>{
+    html+=`<div class="pick"><div class="pick-h"><span class="name">${c.s}</span>
+     <span class="why ${c.isCore?'core':''}">${c.isCore?'핵심':c.tag==='학과 추천'?'추천':c.tag}</span></div>
+     ${DESC[c.s]?`<div class="desc">${DESC[c.s]}</div>`:''}</div>`;});
+   if(alts.length)html+=`<div class="alts"><b>대안 :</b> ${alts.join(' · ')}</div>`;
+   html+=`</div>`;});
+  html+=`</div>`;wrap.insertAdjacentHTML('beforeend',html);});
+ window.scrollTo({top:0,behavior:'smooth'});}
+function selPick(s){return SLOTS[s].reduce((a,x)=>a+x.pick,0);}
+function totalCr(s){return REQUIRED[s].reduce((a,[,, c])=>a+c,0)+SLOTS[s].reduce((a,x)=>a+x.cr*x.pick,0);}
+function err(m){$('#formErr').innerHTML=`<div class="err">⚠ ${m}</div>`;
+ $('#formErr').scrollIntoView({behavior:'smooth',block:'center'});}
+$('#goBtn').onclick=run;
+</script>
+</body>
+</html>
